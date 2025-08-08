@@ -1,0 +1,11 @@
+{  
+  "ca_file": "/consul-prod/certs/ca.pem",  
+  "cert_file": "/consul-prod/certs/consul.pem",   
+  "key_file": "/consul-prod/certs/consul-key.pem",  
+  "verify_incoming": true,  
+  "verify_outgoing": true,  
+  "verify_server_hostname": true,  
+  "ports": {  
+    "https": 8501  
+  }  
+}

@@ -1,0 +1,33 @@
+version: "3.8"
+
+services:
+  consul-prod:
+    image: consul:1.15.4
+    container_name: consul-prod-server
+    ports:
+      - "8500:8500"       # UI & API
+      - "8501:8501"       # HTTPS (optional)
+      - "8600:8600/udp"   # DNS
+    environment:
+      - CONSUL_BIND_INTERFACE=eth0
+    command: >
+      agent -server -ui
+      -node=consul-server-1
+      -bootstrap-expect=1
+      -client=0.0.0.0
+      -datacenter=dc1
+      -config-dir=/consul-prod/consul-config
+    volumes:
+      - consul-data:/consul-prod/data
+      - ./consul-config:/consul-prod/consul-config
+      - ./certs:/consul-prod/certs
+    restart: unless-stopped
+    networks:
+      - consul-net
+
+volumes:
+  consul-data:
+
+networks:
+  consul-net:
+    driver: bridge
